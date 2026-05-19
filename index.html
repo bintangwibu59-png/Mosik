@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlowerBeauty — Digital Bouquet Experience</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400;700&display=rel=stylesheet" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop>
+    <source src="Bunga.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SPLASH / START SCREEN -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-petals" id="splashPetals"></div>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <span class="logo-flower">✿</span>
+        <h1>FlowerBeauty</h1>
+        <p class="splash-tagline" id="splashTagline">A Garden of a Thousand Blooms</p>
+      </div>
+      <div class="splash-lang">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <span>|</span>
+        <button class="lang-btn" onclick="setLang('id')">ID</button>
+      </div>
+      <button class="start-btn" id="startBtn" onclick="startApp()">
+        <span class="start-icon">🌸</span>
+        <span id="startText">Start Your Bouquet</span>
+      </button>
+      <p class="splash-sub" id="splashSub">Music will play automatically</p>
+    </div>
+    <div class="splash-footer">
+      Inspired by Digibouquet &nbsp;|&nbsp; Made by <strong>Star</strong>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainApp" class="main-app hidden">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-logo">
+          <span>✿</span> FlowerBeauty
+        </div>
+        <nav class="header-nav">
+          <button onclick="showSection('gallery')" class="nav-btn active" id="nav-gallery" data-en="Flowers" data-id="Bunga">Flowers</button>
+          <button onclick="showSection('bouquet')" class="nav-btn" id="nav-bouquet" data-en="My Bouquet" data-id="Buketku">My Bouquet</button>
+          <button onclick="showSection('letter')" class="nav-btn" id="nav-letter" data-en="Write Letter" data-id="Tulis Surat">Write Letter</button>
+        </nav>
+        <div class="header-actions">
+          <button class="lang-toggle" onclick="toggleLang()" id="langToggle">🌐 EN</button>
+          <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION: FLOWER GALLERY -->
+    <section id="section-gallery" class="section active-section">
+      <div class="gallery-hero">
+        <h2 id="galleryTitle">Discover 1,000+ Blooms</h2>
+        <p id="gallerySubtitle">Each flower tells a story. Find yours.</p>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search flowers..." oninput="filterFlowers()" />
+          <span class="search-icon">🔍</span>
+        </div>
+        <div class="filter-tags" id="filterTags"></div>
+      </div>
+      <div class="flowers-grid" id="flowersGrid"></div>
+      <div class="load-more-wrap">
+        <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreFlowers()">
+          <span id="loadMoreText">Load More Flowers</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION: MY BOUQUET -->
+    <section id="section-bouquet" class="section">
+      <div class="bouquet-container">
+        <div class="bouquet-display" id="bouquetDisplay">
+          <div class="bouquet-empty" id="bouquetEmpty">
+            <div class="empty-icon">🌷</div>
+            <p id="bouquetEmptyText">Your bouquet is empty.<br>Go pick some flowers!</p>
+          </div>
+          <div class="bouquet-flowers" id="bouquetFlowers"></div>
+        </div>
+        <div class="bouquet-sidebar">
+          <h3 id="bouquetSideTitle">Your Bouquet</h3>
+          <div class="bouquet-list" id="bouquetList"></div>
+          <div class="bouquet-count" id="bouquetCount">0 flowers selected</div>
+          <button class="cta-btn" onclick="showSection('letter')" id="proceedBtn">
+            ✉️ <span id="proceedText">Write a Letter</span>
+          </button>
+          <button class="clear-btn" onclick="clearBouquet()" id="clearBtn">
+            🗑️ <span id="clearText">Clear All</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: WRITE LETTER -->
+    <section id="section-letter" class="section">
+      <div class="letter-container">
+        <div class="letter-form-panel">
+          <h2 id="letterTitle">✉️ Write Your Letter</h2>
+
+          <!-- TO / FROM -->
+          <div class="form-row">
+            <div class="form-group">
+              <label id="labelTo">To</label>
+              <input type="text" id="letterTo" placeholder="Recipient's name" />
+            </div>
+            <div class="form-group">
+              <label id="labelFrom">From</label>
+              <input type="text" id="letterFrom" placeholder="Your name" />
+            </div>
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="form-group">
+            <label id="labelMessage">Message</label>
+            <textarea id="letterMessage" rows="6" placeholder="Write your heartfelt message here..."></textarea>
+          </div>
+
+          <!-- COLOR THEME -->
+          <div class="form-group">
+            <label id="labelColor">Letter Color Theme</label>
+            <div class="color-palette" id="colorPalette">
+              <div class="color-swatch active" data-color="rose" style="background:linear-gradient(135deg,#ffe0e8,#ffc0d0)" onclick="setLetterColor('rose',this)" title="Rose Pink"></div>
+              <div class="color-swatch" data-color="lavender" style="background:linear-gradient(135deg,#e8e0ff,#d0c0ff)" onclick="setLetterColor('lavender',this)" title="Lavender"></div>
+              <div class="color-swatch" data-color="sage" style="background:linear-gradient(135deg,#e0f0e8,#c0dfc8)" onclick="setLetterColor('sage',this)" title="Sage Green"></div>
+              <div class="color-swatch" data-color="peach" style="background:linear-gradient(135deg,#ffe8d0,#ffd0a0)" onclick="setLetterColor('peach',this)" title="Peach"></div>
+              <div class="color-swatch" data-color="sky" style="background:linear-gradient(135deg,#d0e8ff,#a0c8ff)" onclick="setLetterColor('sky',this)" title="Sky Blue"></div>
+              <div class="color-swatch" data-color="gold" style="background:linear-gradient(135deg,#fff0c0,#ffe090)" onclick="setLetterColor('gold',this)" title="Golden"></div>
+              <div class="color-swatch" data-color="cream" style="background:linear-gradient(135deg,#fdf6e3,#f5e6c8)" onclick="setLetterColor('cream',this)" title="Cream"></div>
+              <div class="color-swatch" data-color="midnight" style="background:linear-gradient(135deg,#1a1a2e,#16213e)" onclick="setLetterColor('midnight',this)" title="Midnight"></div>
+            </div>
+            <!-- Custom color picker -->
+            <div class="custom-color-row">
+              <label id="labelCustomColor">Custom Color:</label>
+              <input type="color" id="customColor1" value="#ffe0e8" onchange="setCustomColor()" />
+              <span>→</span>
+              <input type="color" id="customColor2" value="#ffc0d0" onchange="setCustomColor()" />
+            </div>
+          </div>
+
+          <!-- SIGNATURE -->
+          <div class="form-group">
+            <label id="labelSignature">Signature (draw below)</label>
+            <div class="signature-wrap">
+              <canvas id="signatureCanvas" width="500" height="120"></canvas>
+              <button class="clear-sig-btn" onclick="clearSignature()" id="clearSigBtn">Clear</button>
+            </div>
+          </div>
+
+          <!-- GENERATE BUTTON -->
+          <button class="cta-btn generate-btn" onclick="generateLetter()" id="generateBtn">
+            🌸 <span id="generateText">Generate Letter</span>
+          </button>
+        </div>
+
+        <!-- LETTER PREVIEW -->
+        <div class="letter-preview-panel" id="letterPreviewPanel">
+          <h3 id="previewTitle">Preview</h3>
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-decoration top" id="letterDecTop"></div>
+            <div class="letter-header-text">
+              <div class="letter-to" id="previewTo">Dear <em>—</em></div>
+            </div>
+            <div class="letter-body" id="previewBody"></div>
+            <div class="letter-flowers-strip" id="previewFlowers"></div>
+            <div class="letter-footer-row">
+              <div class="letter-from-text">
+                <span id="previewFromLabel">With love,</span>
+                <div class="letter-from-name" id="previewFrom">—</div>
+              </div>
+              <div class="letter-sig-preview">
+                <canvas id="sigPreviewCanvas" width="200" height="80"></canvas>
+              </div>
+            </div>
+            <div class="letter-decoration bottom" id="letterDecBottom"></div>
+          </div>
+
+          <!-- SHARE -->
+          <div class="share-panel" id="sharePanel" style="display:none">
+            <div class="share-link-box">
+              <input type="text" id="shareLink" readonly />
+              <button onclick="copyLink()" id="copyLinkBtn">📋 Copy</button>
+            </div>
+            <div class="share-btns">
+              <button class="share-wa" onclick="shareWA()">💬 WhatsApp</button>
+              <button class="share-tw" onclick="shareTW()">🐦 Twitter</button>
+              <button class="share-dl" onclick="downloadLetter()">⬇️ Download</button>
+            </div>
+            <p class="share-note" id="shareNote">Anyone with this link can view your bouquet letter!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED VIEW (for link recipients) -->
+    <section id="section-shared" class="section">
+      <div class="shared-view" id="sharedView"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>Inspired by Digibouquet &nbsp;|&nbsp; Made with 💕 by <strong>Star</strong></p>
+    </footer>
+  </div>
+
+  <!-- FLOWER DETAIL MODAL -->
+  <div class="modal-overlay" id="flowerModal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('flowerModal').classList.remove('open')">✕</button>
+      <div class="modal-emoji" id="modalEmoji"></div>
+      <h2 class="modal-name" id="modalName"></h2>
+      <div class="modal-badges" id="modalBadges"></div>
+      <p class="modal-origin" id="modalOrigin"></p>
+      <p class="modal-history" id="modalHistory"></p>
+      <p class="modal-meaning" id="modalMeaning"></p>
+      <p class="modal-fun" id="modalFun"></p>
+      <button class="add-modal-btn" id="addModalBtn" onclick="addFromModal()">🌸 Add to Bouquet</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
